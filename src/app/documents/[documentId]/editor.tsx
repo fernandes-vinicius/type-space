@@ -1,5 +1,6 @@
 "use client";
 
+// import { FloatingToolbar, useLiveblocksExtension } from "@liveblocks/react-tiptap";
 import Highlight from "@tiptap/extension-highlight";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
@@ -18,6 +19,7 @@ import { Ruler } from "./ruler";
 
 export function Editor() {
   const { setEditor } = useEditorStore();
+  // const liveblocks = useLiveblocksExtension();
 
   const editor = useEditor({
     onCreate({ editor }) {
@@ -52,6 +54,8 @@ export function Editor() {
       },
     },
     extensions: [
+      // // @ts-expect-error
+      // liveblocks,
       StarterKit,
       FontSizeExtension,
       LineHeightExtension,
